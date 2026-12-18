@@ -25,7 +25,8 @@
     </nav>
     <div class="nav-right">
       <a href="#contact" class="btn btn-outline nav-cta">Let's talk ↗</a>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-menu"
+        aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -183,7 +184,8 @@
             <a href="{{ user.x }}" target="_blank" rel="noopener">X ↗</a>
           </div>
         </div>
-        <input type="hidden" name="access_key" value="7566f636-3d94-4d06-93f2-bc6541478d96">
+        <form class="contact-form" id="contact-form">
+          <input type="hidden" name="access_key" value="7566f636-3d94-4d06-93f2-bc6541478d96">
           <label>Name<input type="text" name="name" placeholder="Your name" required></label>
           <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
           <label>Project details<textarea name="message" rows="4" placeholder="A little about your idea..."
@@ -205,8 +207,8 @@
   <!-- ============ FLOATING BACK-TO-TOP ============ -->
   <button class="to-top" id="to-top" aria-label="Back to top">
     <svg viewBox="0 0 48 48" class="to-top-ring">
-      <circle cx="24" cy="24" r="21"/>
-      <path d="M24 32V18M18 24l6-6 6 6"/>
+      <circle cx="24" cy="24" r="21" />
+      <path d="M24 32V18M18 24l6-6 6 6" />
     </svg>
   </button>
 

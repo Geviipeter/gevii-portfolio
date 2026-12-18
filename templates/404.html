@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Lost in orbit | {{ user.handle }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <header class="nav">
+    <a href="{{ url_for('home') }}" class="logo">✦ {{ user.handle }}</a>
+    <nav class="nav-links">
+      <a href="{{ url_for('home') }}#about">About</a>
+      <a href="{{ url_for('home') }}#work">Work</a>
+      <a href="{{ url_for('home') }}#contact">Contact</a>
+    </nav>
+    <a href="{{ url_for('home') }}" class="btn btn-outline nav-cta">← Back home</a>
+  </header>
+
+  <main class="notfound">
+    <div class="notfound-visual">
+      <div class="orbit"></div>
+      <span class="spark">✦</span>
+    </div>
+
+    <span class="section-label">ERROR / 404</span>
+    <h1 class="hero-title">Lost in<br><span class="accent">orbit.</span></h1>
+    <p class="hero-sub">
+      The page you're looking for drifted off our field. No coordinates found.
+      Let's get you back to solid ground.
+    </p>
+
+    <div class="hero-actions">
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Return to base ↗</a>
+      <a href="{{ url_for('home') }}#contact" class="btn btn-outline">Report a glitch ↗</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="logo">✦ {{ user.handle }}</span>
+    <span class="mono-tag">{{ user.name|upper }} / {{ user.title|upper }}</span>
+    <a href="{{ url_for('home') }}" class="btn btn-outline">Back to top ↑</a>
+  </footer>
+
+</body>
+</html>

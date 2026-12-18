@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ user.handle }} — {{ user.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#" class="logo">✦ {{ user.handle }}</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-outline nav-cta">Let's talk ↗</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- mobile drawer (hidden by default, JS toggles) -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section" id="top">
+      <div class="hero-copy">
+        <span class="badge"><i class="dot"></i> AVAILABLE FOR SELECT PROJECTS</span>
+        <h1 class="hero-title">Interfaces<br><span class="accent">with gravity.</span></h1>
+        <p class="hero-sub">I'm {{ user.name }} ({{ user.handle }}), a {{ user.title|lower }} in {{ user.location }}. I
+          build fast, accessible interfaces with a playful edge.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore my work ↘</a>
+          <button class="btn btn-outline" id="resume-btn">Résumé ↓</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="visual-tag">FIG. 01 / ORBITAL FIELD</span>
+        <span class="visual-spark">✦</span>
+        <div class="orbit"></div>
+        <span class="visual-foot">GEVII_ / FIELD NOTES</span>
+        <span class="visual-badge">⊙ {{ user.location|upper }} / WAT</span>
+      </div>
+    </section>
+
+    <div class="section-rule"><span>01 / INTRODUCTION</span><span>FRONTEND DEVELOPMENT / {{ user.location|upper }} /
+        WORLDWIDE</span></div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <span class="section-label">02 / ABOUT ME</span>
+      <div class="about-card">
+        <h2 class="about-title">Curiosity is my<br>default setting.</h2>
+        <div class="about-body">
+          <p>I'm {{ user.name }}, a {{ user.title|lower }} based in {{ user.location }}. I'm drawn to the details that
+            make a site feel good to use: clear navigation, quick load times, and motion that helps you find your way.
+          </p>
+          <p>I work across web and mobile, from early interface ideas to reusable components.</p>
+          <span class="mono-tag">✦ BASED IN {{ user.location|upper }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="stack">
+      <span class="section-label">03 / SKILLS</span>
+      <h2 class="section-title">My toolkit.</h2>
+      <div class="skills-grid">
+        {% for s in skills %}
+        <div class="skill-card">
+          <span class="skill-icon">{{ s.icon }}</span>
+          <strong>{{ s.name }}</strong>
+          <small>{{ s.desc }}</small>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work">
+      <span class="section-label">04 / PORTFOLIO</span>
+      <h2 class="section-title">Selected work.</h2>
+      <p class="section-sub">Concept builds exploring web apps, editorial sites, and mobile interfaces.</p>
+      <div class="work-grid">
+        {% for p in projects %}
+        <article class="work-card" data-id="{{ p.id }}">
+          <span class="work-tag">{{ p.category }}</span>
+          <div class="work-preview">
+            {% if p.image %}
+            <img src="{{ url_for('static', filename='img/' + p.image) }}" alt="{{ p.title }} preview" loading="lazy">
+            {% else %}
+            <span class="preview-mock"><i>IN ORBIT</i></span>
+            {% endif %}
+          </div>
+          <div class="work-head">
+            <h3>{{ p.title }}</h3>
+            <button class="work-open" data-id="{{ p.id }}" aria-label="Open {{ p.title }}">↗</button>
+          </div>
+          <p class="work-desc">{{ p.description }}</p>
+          <span class="work-tech">{{ p.tech }}</span>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <span class="section-label">05 / SERVICES</span>
+      <h2 class="section-title">What I can build.</h2>
+      <div class="services-grid">
+        {% for sv in services %}
+        <div class="service-card">
+          <span class="service-icon">❖</span>
+          <span class="service-num">{{ sv.id }}</span>
+          <h3>{{ sv.title }}</h3>
+          <p>{{ sv.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section">
+      <div class="testimonials-card">
+        <div class="testi-left">
+          <span class="section-label">06 / TESTIMONIALS</span>
+          <h2 class="section-title">Client feedback.</h2>
+        </div>
+        <div class="testi-right">
+          <span class="quote">❝</span>
+          <h3>Testimonials coming soon.</h3>
+          <p>I'll share client feedback here once it's available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="contact-card">
+        <div class="contact-left">
+          <span class="section-label">07 / CONTACT</span>
+          <h2 class="section-title">Let's build<br>together.</h2>
+          <p>Tell me what you're building, where you are in the process, and how I can help.</p>
+          <div class="socials">
+            <a href="{{ user.github }}" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="{{ user.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="{{ user.x }}" target="_blank" rel="noopener">X ↗</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+          <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+          <label>Project details<textarea name="message" rows="4" placeholder="A little about your idea..."
+              required></textarea></label>
+          <button type="submit" class="btn btn-primary" id="send-btn">Send message ↗</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <span class="logo">✦ {{ user.handle }}</span>
+    <span class="mono-tag">{{ user.name|upper }} / {{ user.title|upper }}</span>
+    <a href="#top" class="btn btn-outline">Back to top ↑</a>
+  </footer>
+
+  <!-- ============ MODAL SHELL (reused by JS) ============ -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <span class="modal-tag" id="modal-tag"></span>
+      <div class="modal-preview" id="modal-preview"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-body" id="modal-body"></p>
+      <span class="modal-tech" id="modal-tech"></span>
+    </div>
+  </div>
+
+  <!-- projects JSON so JS can fill modals -->
+  <script id="projects-data" type="application/json">{{ projects | tojson }}</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

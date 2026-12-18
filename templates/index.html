@@ -10,6 +10,9 @@
 
 <body>
 
+  <!-- ============ SCROLL PROGRESS BAR ============ -->
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
   <!-- ============ NAV ============ -->
   <header class="nav">
     <a href="#" class="logo">✦ {{ user.handle }}</a>
@@ -60,6 +63,24 @@
 
     <div class="section-rule"><span>01 / INTRODUCTION</span><span>FRONTEND DEVELOPMENT / {{ user.location|upper }} /
         WORLDWIDE</span></div>
+
+    <!-- ============ MARQUEE BAND ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FRONTEND DEVELOPER</span><span>✦</span>
+        <span>REACT</span><span>✦</span>
+        <span>FLASK</span><span>✦</span>
+        <span>FLUTTER</span><span>✦</span>
+        <span>UI IMPLEMENTATION</span><span>✦</span>
+        <span>AVAILABLE FOR SELECT PROJECTS</span><span>✦</span>
+        <span>FRONTEND DEVELOPER</span><span>✦</span>
+        <span>REACT</span><span>✦</span>
+        <span>FLASK</span><span>✦</span>
+        <span>FLUTTER</span><span>✦</span>
+        <span>UI IMPLEMENTATION</span><span>✦</span>
+        <span>AVAILABLE FOR SELECT PROJECTS</span><span>✦</span>
+      </div>
+    </div>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
@@ -162,7 +183,7 @@
             <a href="{{ user.x }}" target="_blank" rel="noopener">X ↗</a>
           </div>
         </div>
-        <form class="contact-form" id="contact-form">
+        <input type="hidden" name="access_key" value="7566f636-3d94-4d06-93f2-bc6541478d96">
           <label>Name<input type="text" name="name" placeholder="Your name" required></label>
           <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
           <label>Project details<textarea name="message" rows="4" placeholder="A little about your idea..."
@@ -181,6 +202,14 @@
     <a href="#top" class="btn btn-outline">Back to top ↑</a>
   </footer>
 
+  <!-- ============ FLOATING BACK-TO-TOP ============ -->
+  <button class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" class="to-top-ring">
+      <circle cx="24" cy="24" r="21"/>
+      <path d="M24 32V18M18 24l6-6 6 6"/>
+    </svg>
+  </button>
+
   <!-- ============ MODAL SHELL (reused by JS) ============ -->
   <div class="modal-overlay" id="modal-overlay" hidden>
     <div class="modal" id="modal">
@@ -196,6 +225,8 @@
   <!-- projects JSON so JS can fill modals -->
   <script id="projects-data" type="application/json">{{ projects | tojson }}</script>
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/fx.js') }}"></script>
 </body>
 
 </html>

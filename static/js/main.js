@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Open modal when clicking the arrow button on a project card
     openBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             const id = parseInt(btn.getAttribute('data-id'));
             const project = projectsData.find(p => p.id === id);
             
@@ -52,20 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === overlay) closeModal();
     });
 
-    // Close modal with Escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !overlay.hasAttribute('hidden')) {
-            closeModal();
-        }
-        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-            mobileMenu.classList.remove('open');
-            hamburger.textContent = '☰';
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', 'Open menu');
-        }
-    });
-
-
     // --- 2. MOBILE MENU ---
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -87,11 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-
     // --- 3. RESUME BUTTON ---
     const resumeBtn = document.getElementById('resume-btn');
-    resumeBtn.addEventListener('click', async () => {
-        // For now, we just open the modal to say "Coming soon" (matching your UI screen 7)
+    resumeBtn.addEventListener('click', () => {
         mTag.textContent = 'DOCUMENT';
         mTitle.textContent = 'Résumé';
         mBody.textContent = 'The downloadable résumé will be available once the PDF is added.';
@@ -99,7 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mPreview.innerHTML = '';
         overlay.removeAttribute('hidden');
     });
-
 
     // --- 4. CONTACT FORM ---
     const contactForm = document.getElementById('contact-form');
@@ -119,23 +102,29 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         try {
-            const response = await fetch('/contact', {
+            const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    access_key: contactForm.access_key.value,
+                    name: formData.name,
+                    email: formData.email,
+                    message: formData.message,
+                    subject: `New Portfolio Message from ${formData.name}`
+                })
             });
-
             const result = await response.json();
             
             if (result.success) {
-                // Show success modal (matching your UI screen 6)
                 mTag.textContent = 'MESSAGE';
                 mTitle.textContent = 'Message sent!';
                 mBody.textContent = `Thanks ${formData.name}. I'll get back to you at ${formData.email} shortly.`;
                 mTech.textContent = '';
                 mPreview.innerHTML = '';
                 overlay.removeAttribute('hidden');
-                contactForm.reset(); // Clear the form
+                contactForm.reset();
+            } else {
+                alert('Send failed: ' + (result.message || 'try again'));
             }
         } catch (error) {
             console.error('Error:', error);
@@ -155,6 +144,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
+    });
+
+    // --- 6. ESCAPE KEY LISTENER (Moved to bottom so it sees all variables) ---
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            // Close modal if open
+            if (!overlay.hasAttribute('hidden')) {
+                closeModal();
+            }
+            // Close mobile menu if open
+            if (mobileMenu.classList.contains('open')) {
+                mobileMenu.classList.remove('open');
+                hamburger.textContent = '☰';
+                hamburger.setAttribute('aria-expanded', 'false');
+                hamburger.setAttribute('aria-label', 'Open menu');
+            }
+        }
     });
 
 });
